@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گنجینه سعدی | مطالعه اثر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>گنجینه سعدی</h1>
+        <nav>
+            <a href="index.html">آستانه</a>
+            <a href="books.html">گنجینه</a>
+            <a href="admin.html">راهبرِ گنجینه</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2 id="book-title">در حال بارگذاری...</h2>
+            <p class="subtitle">به تماشای این اثر بنشین و از حکمتش بهره ببر</p>
+            <a href="books.html" class="btn">بازگشت به گنجینه</a>
+            <a id="download-link" href="#" download class="btn btn-secondary">بر خویش ذخیره کن</a>
+        </section>
+
+        <iframe id="pdf-viewer" class="pdf-viewer" src="" title="نمایش PDF"></iframe>
+
+        <div class="quote-box">
+            «گل همین پنج روز و شش باشد<br>
+            وین گلستان همیشه خوش باشد»
+            <span class="attribution">— سعدی</span>
+        </div>
+    </main>
+
+    <footer>
+        © 1405 | گنجینه سعدی | به کوشش محمدجواد جعفرپور
+    </footer>
+
+    <script>
+        // خواندن پارامتر book از آدرس
+        const params = new URLSearchParams(window.location.search);
+        const bookParam = params.get("book");
+
+        const bookTitleEl = document.getElementById("book-title");
+        const pdfViewer = document.getElementById("pdf-viewer");
+        const downloadLink = document.getElementById("download-link");
+
+        if (bookParam === "golestan") {
+            bookTitleEl.textContent = "گلستان سعدی";
+            pdfViewer.src = "pdf/GolestanSaadi_Foroughi.pdf";
+            downloadLink.href = "pdf/GolestanSaadi_Foroughi.pdf";
+        } else if (bookParam === "boostan") {
+            bookTitleEl.textContent = "بوستان سعدی";
+            pdfViewer.src = "pdf/BoostanSaadi.pdf";
+            downloadLink.href = "pdf/BoostanSaadi.pdf";
+        } else {
+            bookTitleEl.textContent = "اثر یافت نشد";
+            pdfViewer.style.display = "none";
+            downloadLink.style.display = "none";
+        }
+    </script>
+</body>
+</html>

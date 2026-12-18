@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گنجینه سعدی | راهبرِ گنجینه</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>گنجینه سعدی</h1>
+        <nav>
+            <a href="index.html">آستانه</a>
+            <a href="books.html">گنجینه</a>
+            <a href="admin.html">راهبرِ گنجینه</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- فرم ورود -->
+        <section id="login-box" class="form-box">
+            <h2>ورود به بارگاه راهبری</h2>
+            <p class="hint">برای راهبری گنجینه، نام و رمز خود را بنویس.</p>
+            <input type="text" id="login-user" placeholder="نام کاربری">
+            <input type="password" id="login-pass" placeholder="رمز عبور">
+            <button id="login-btn" class="btn">ورود</button>
+        </section>
+
+        <!-- پنل مدیریت -->
+        <section id="admin-panel" style="display:none;">
+            <div class="hero">
+                <h2>راهبری گنجینه</h2>
+                <p class="subtitle">خوش آمدی ای راهبرِ گنجینه؛ امروز چه بر اوراق این گنجینه می‌افزایی؟</p>
+                <button id="logout-btn" class="btn btn-secondary">خروج از بارگاه</button>
+            </div>
+
+            <div id="admin-message" class="message" style="display:none;"></div>
+
+            <div class="form-box" style="max-width: 600px;">
+                <h2>افزودن کتاب جدید</h2>
+                <input type="text" id="book-title" placeholder="عنوان کتاب">
+                <textarea id="book-desc" placeholder="توضیح کوتاه"></textarea>
+                <input type="text" id="book-file" placeholder="لینک فایل PDF (مثلاً pdf/NewBook.pdf)">
+                <button id="add-book-btn" class="btn">افزودن به گنجینه</button>
+            </div>
+
+            <h3 style="margin-top: 2rem; color: #2e7d32;">کتاب‌های موجود در گنجینه</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>عنوان</th>
+                        <th>توضیح</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="books-tbody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        © 1405 | گنجینه سعدی | به کوشش محمدجواد جعفرپور
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
