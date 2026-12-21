@@ -4,7 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>گنجینه سعدی | راهبرِ گنجینه</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background-color: #fdf6e3;
+            color: #2c3e50;
+            line-height: 1.9;
+            direction: rtl;
+            text-align: right;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #2e7d32;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 1.7rem; letter-spacing: 1px; }
+        nav a {
+            color: #fff; text-decoration: none; margin: 0 0.8rem;
+            font-weight: bold; transition: opacity 0.2s; padding-bottom: 2px;
+        }
+        nav a:hover { opacity: 0.85; border-bottom: 2px solid #c8e6c9; }
+        main { flex: 1; max-width: 950px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .hero {
+            text-align: center; padding: 2rem 1.5rem; background: #fff;
+            border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem; border-top: 4px solid #2e7d32;
+        }
+        .hero h2 { color: #2e7d32; margin-bottom: 1rem; font-size: 1.6rem; }
+        .hero .subtitle { color: #6d4c41; font-style: italic; margin-bottom: 1rem; font-size: 1rem; }
+        .btn {
+            display: inline-block; padding: 0.65rem 1.3rem; background-color: #2e7d32;
+            color: #fff; text-decoration: none; border-radius: 8px; border: none;
+            cursor: pointer; font-size: 0.95rem; margin: 0.3rem; transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: #1b5e20; }
+        .btn-secondary { background-color: #8d6e63; }
+        .btn-secondary:hover { background-color: #6d4c41; }
+        .form-box {
+            background: #fff; padding: 1.5rem; border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08); max-width: 500px;
+            margin: 2rem auto; border-top: 4px solid #2e7d32;
+        }
+        .form-box h2 { color: #2e7d32; margin-bottom: 0.5rem; text-align: center; }
+        .form-box .hint { color: #6d4c41; font-style: italic; text-align: center; margin-bottom: 1rem; font-size: 0.95rem; }
+        .form-box input, .form-box textarea {
+            width: 100%; padding: 0.65rem; margin: 0.5rem 0;
+            border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+        }
+        .form-box textarea { resize: vertical; min-height: 70px; }
+        table {
+            width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 10px; overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06); margin-top: 1rem;
+        }
+        th, td { padding: 0.85rem; border-bottom: 1px solid #eee; text-align: right; }
+        th { background: #2e7d32; color: #fff; }
+        tr:hover { background: #f9fbe7; }
+        .message {
+            background: #e8f5e9; color: #1b5e20; padding: 0.8rem 1rem;
+            border-radius: 8px; margin: 1rem 0; border-right: 4px solid #2e7d32;
+            text-align: center;
+        }
+        footer {
+            text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem;
+            margin-top: 3rem; border-top: 1px solid #e0d8b0; background: #fdf6e3;
+        }
+        @media (max-width: 600px) {
+            header { flex-direction: column; text-align: center; padding: 1rem; }
+nav { margin-top: 0.6rem; }
+            nav a { margin: 0 0.5rem; font-size: 0.95rem; }
+            .hero h2 { font-size: 1.35rem; }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -17,7 +97,6 @@
     </header>
 
     <main>
-        <!-- فرم ورود -->
         <section id="login-box" class="form-box">
             <h2>ورود به بارگاه راهبری</h2>
             <p class="hint">برای راهبری گنجینه، نام و رمز خود را بنویس.</p>
@@ -26,7 +105,6 @@
             <button id="login-btn" class="btn">ورود</button>
         </section>
 
-        <!-- پنل مدیریت -->
         <section id="admin-panel" style="display:none;">
             <div class="hero">
                 <h2>راهبری گنجینه</h2>
@@ -62,6 +140,109 @@
         © 1405 | گنجینه سعدی | به کوشش محمدجواد جعفرپور
     </footer>
 
-    <script src="app.js"></script>
+    <script>
+        const defaultAdmin = { username: "saadi", password: "700800" };
+        let isLoggedIn = false;
+        let books = [
+            { title: "گلستان", description: "نثرِ درّافشان و حکایت‌های دل‌انگیز شیخ اجل", file: "pdf/GolestanSaadi_Foroughi.pdf" },
+            { title: "بوستان", description: "منظومه‌ای اخلاقی و بی‌همتا در قالب مثنوی", file: "pdf/BoostanSaadi.pdf" }
+        ];
+
+        function renderBooksTable() {
+            const tbody = document.getElementById("books-tbody");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            books.forEach(function (book, index) {
+                const tr = document.createElement("tr");
+                tr.innerHTML =
+                    "<td>" + book.title + "</td>" +
+                    "<td>" + book.description + "</td>" +
+                    "<td>" +
+                        "<button class='btn' onclick='editBook(" + index + ")'>ویرایش</button> " +
+                        "<button class='btn btn-secondary' onclick='deleteBook(" + index + ")'>حذف</button>" +
+                    "</td>";
+                tbody.appendChild(tr);
+            });
+        }
+
+        function addBook() {
+            const titleInput = document.getElementById("book-title");
+            const descInput = document.getElementById("book-desc");
+            const fileInput = document.getElementById("book-file");
+            const title = titleInput.value.trim();
+            const desc = descInput.value.trim();
+            const file = fileInput.value.trim();
+
+            if (!title || !desc || !file) {
+alert("لطفاً همه فیلدها را پر کن.");
+                return;
+            }
+            books.push({ title: title, description: desc, file: file });
+            titleInput.value = ""; descInput.value = ""; fileInput.value = "";
+            renderBooksTable();
+            showMessage("گوهری تازه به گنجینه افزوده شد.");
+        }
+
+        function deleteBook(index) {
+            if (!confirm("آیا از حذف این کتاب مطمئنی؟")) return;
+            books.splice(index, 1);
+            renderBooksTable();
+            showMessage("این برگ از دفتر گنجینه برکنده شد.");
+        }
+
+        function editBook(index) {
+            const book = books[index];
+            if (!book) return;
+            const newTitle = prompt("عنوان جدید:", book.title);
+            if (newTitle === null) return;
+            const newDesc = prompt("توضیح جدید:", book.description);
+            if (newDesc === null) return;
+            books[index].title = newTitle.trim() || book.title;
+            books[index].description = newDesc.trim() || book.description;
+            renderBooksTable();
+            showMessage("برگ از گنجینه آراسته شد.");
+        }
+
+        function showMessage(text) {
+            const el = document.getElementById("admin-message");
+            if (!el) return;
+            el.textContent = text;
+            el.style.display = "block";
+            setTimeout(function () { el.style.display = "none"; }, 3000);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginBox = document.getElementById("login-box");
+            const adminPanel = document.getElementById("admin-panel");
+            const loginBtn = document.getElementById("login-btn");
+            const logoutBtn = document.getElementById("logout-btn");
+
+            if (loginBtn) {
+                loginBtn.addEventListener("click", function () {
+                    const user = document.getElementById("login-user").value.trim();
+                    const pass = document.getElementById("login-pass").value.trim();
+                    if (user === defaultAdmin.username && pass === defaultAdmin.password) {
+                        isLoggedIn = true;
+                        loginBox.style.display = "none";
+                        adminPanel.style.display = "block";
+                        renderBooksTable();
+                    } else {
+                        alert("نام کاربری یا رمز عبور نادرست است.");
+                    }
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function () {
+                    isLoggedIn = false;
+                    loginBox.style.display = "block";
+                    adminPanel.style.display = "none";
+                });
+            }
+
+            const addBtn = document.getElementById("add-book-btn");
+            if (addBtn) { addBtn.addEventListener("click", addBook); }
+        });
+    </script>
 </body>
 </html>

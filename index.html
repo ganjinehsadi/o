@@ -4,7 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>گنجینه سعدی | بارگاه ادب پارسی</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background-color: #fdf6e3;
+            color: #2c3e50;
+            line-height: 1.9;
+            direction: rtl;
+            text-align: right;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #2e7d32;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        header h1 { font-size: 1.7rem; letter-spacing: 1px; }
+        nav a {
+            color: #fff; text-decoration: none; margin: 0 0.8rem;
+            font-weight: bold; transition: opacity 0.2s; padding-bottom: 2px;
+        }
+        nav a:hover { opacity: 0.85; border-bottom: 2px solid #c8e6c9; }
+        main { flex: 1; max-width: 950px; margin: 2rem auto; padding: 0 1rem; width: 100%; }
+        .hero {
+            text-align: center; padding: 2rem 1.5rem; background: #fff;
+            border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 2rem; border-top: 4px solid #2e7d32;
+        }
+        .hero h2 { color: #2e7d32; margin-bottom: 1rem; font-size: 1.6rem; }
+        .hero .subtitle { color: #6d4c41; font-style: italic; margin-bottom: 1rem; font-size: 1rem; }
+        .hero p { font-size: 1.05rem; line-height: 2; color: #3e4a55; }
+        .quote-box {
+            background: #f1f8e9; border-right: 5px solid #2e7d32;
+            border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem auto;
+            max-width: 600px; text-align: center; font-style: italic;
+            color: #1b5e20; font-weight: 500; line-height: 2;
+        }
+        .quote-box .attribution { display: block; margin-top: 0.5rem; font-size: 0.9rem; color: #6d4c41; font-style: normal; }
+        .books-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem; margin-top: 1rem;
+        }
+        .book-card {
+            background: #fff; border-radius: 14px; padding: 1.5rem;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08); text-align: center;
+            transition: transform 0.25s; border-top: 3px solid #8d6e63;
+        }
+        .book-card:hover { transform: translateY(-6px); }
+        .book-card h3 { color: #2e7d32; margin-bottom: 0.7rem; font-size: 1.3rem; }
+        .book-card p { color: #555; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.9; }
+        .btn {
+            display: inline-block; padding: 0.65rem 1.3rem; background-color: #2e7d32;
+            color: #fff; text-decoration: none; border-radius: 8px; border: none;
+            cursor: pointer; font-size: 0.95rem; margin: 0.3rem; transition: background-color 0.2s;
+        }
+        .btn:hover { background-color: #1b5e20; }
+        .btn-secondary { background-color: #8d6e63; }
+        .btn-secondary:hover { background-color: #6d4c41; }
+        .hikayat-box {
+            background: #fff8e1; border: 1px dashed #d6b656;
+            border-radius: 12px; padding: 1.2rem 1.5rem;
+            margin: 2rem 0; text-align: center;
+        }
+        .hikayat-box h4 { color: #8d6e63; margin-bottom: 0.6rem; }
+        .hikayat-box p { font-style: italic; color: #4e342e; line-height: 2; }
+        footer {
+            text-align: center; padding: 1.5rem; color: #777; font-size: 0.9rem;
+            margin-top: 3rem; border-top: 1px solid #e0d8b0; background: #fdf6e3;
+}
+        @media (max-width: 600px) {
+            header { flex-direction: column; text-align: center; padding: 1rem; }
+            nav { margin-top: 0.6rem; }
+            nav a { margin: 0 0.5rem; font-size: 0.95rem; }
+            .hero h2 { font-size: 1.35rem; }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -46,7 +128,6 @@
             </div>
         </section>
 
-        <!-- بخش حکایت روز -->
         <section class="hikayat-box">
             <h4>حکایت روز</h4>
             <p id="hikayat-text">در حال بارگذاری...</p>
@@ -57,6 +138,22 @@
         © 1405 | گنجینه سعدی | به کوشش محمدجواد جعفرپور
     </footer>
 
-    <script src="app.js"></script>
+    <script>
+        const hikayatList = [
+            "پادشاهی را شنیدم به کشتن اسیری اشارت کرد. بیچاره در آن حالت نومیدی ملک را دشنام دادن گرفت. وزیر نیک‌محضر گفت: ای خداوند، همی‌گوید: والکاظمین الغیظ والعافین عن الناس. ملک را رحمت آمد و از سر خون او درگذشت. (گلستان، باب اول)",
+            "یکی از صاحبدلان سر به جیب مراقبت فرو برده بود. گفت: به خاطر داشتم که چون به درخت گل رسم دامنی پر کنم هدیه اصحاب را؛ چون برسیدم بوی گلم چنان مست کرد که دامنم از دست برفت. (گلستان، باب دوم)",
+            "یکی از ملوک خراسان محمود سبکتکین را به خواب چنان دید که جمله وجود او ریخته بود و خاک شده، مگر چشمان او که همچنان در چشم‌خانه همی‌گردید. درویشی گفت: هنوز نگران است که ملکش با دگران است. (گلستان، باب سوم)",
+            "یکی قطره باران ز ابری چکید / خجل شد چو پهنای دریا بدید / که جایی که دریاست من کیستم / گر او هست حقا که من نیستم. (بوستان، در تواضع)",
+            "سخن گرچه دلبند و شیرین بود / سزاوار تصدیق و تحسین بود / چو یک بار گفتی مگو باز پس / که حلوا چو یک بار خوردند بس. (گلستان، باب هشتم)"
+        ];
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const el = document.getElementById("hikayat-text");
+            if (el) {
+                const randomIndex = Math.floor(Math.random() * hikayatList.length);
+                el.textContent = hikayatList[randomIndex];
+            }
+        });
+    </script>
 </body>
 </html>
